@@ -33,3 +33,6 @@ def format_receipt(cart, prices):
 
     lines.append("Total: %s" % total_price(cart, prices))
     return "\n".join(lines)
+def remove_item(cart, name):
+    cart.pop(name, None)
+    return cart
