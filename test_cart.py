@@ -21,6 +21,11 @@ def test_format_receipt():
         {"pen": 2},
         {"pen": 1.5}
     ) == "pen x 2 = 3.0\nTotal: 3.0"
+    
+def test_apply_coupon_code():
+    assert apply_coupon_code(200, "OFF10") == 180.0
+    assert apply_coupon_code(200, "OFF20") == 160.0
+    assert apply_coupon_code(200, "XYZ") == 200
 
 
 if __name__ == "__main__":
