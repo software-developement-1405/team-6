@@ -12,6 +12,10 @@ def test_existing():
 def test_remove_item():
     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
 
+def test_shipping_cost():
+    assert shipping_cost(49.99) == 4.99
+    assert shipping_cost(50) == 0
+    
 def test_format_receipt():
     assert format_receipt(
         {"pen": 2},
@@ -25,3 +29,4 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
+
