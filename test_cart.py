@@ -37,6 +37,10 @@ def test_most_expensive_item():
 "book": 12.0}) == "book"
     assert most_expensive_item({}, {"pen": 1.5}) is None
 
+def test_clear_cart():
+    c = clear_cart({"pen": 1})
+    assert c == {} and is_empty(c)
+    
 if __name__ == "__main__":
     # every test_* function in this file runs here
     for name, fn in list(globals().items()):

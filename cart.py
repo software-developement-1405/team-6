@@ -54,3 +54,6 @@ def most_expensive_item(cart, prices):
         return None
     return max(cart, key=lambda name: prices[name])
     
+def clear_cart(cart):
+    cart.clear()
+    return cart
