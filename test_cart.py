@@ -22,6 +22,11 @@ def test_format_receipt():
         {"pen": 1.5}
     ) == "pen x 2 = 3.0\nTotal: 3.0"
 
+def test_price_with_vat():
+    assert price_with_vat(100) == 120.0
+    assert price_with_vat(50, 0.1) == 55.0
+    assert price_with_vat(100, 0.2) == 120.0
+    
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
