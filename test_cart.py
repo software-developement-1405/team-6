@@ -34,4 +34,7 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
+    def test_is_empty():
+        assert is_empty({}) is True
+        assert is_empty({"pen": 1}) is False
 
