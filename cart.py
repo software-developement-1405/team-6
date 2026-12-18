@@ -39,3 +39,7 @@ def remove_item(cart, name):
 
 def shipping_cost(total):
     return 0 if total >= 50 else 4.99
+
+def price_with_vat(total, rate=0.2):
+    return round(total * (1 + rate), 2)
+    
