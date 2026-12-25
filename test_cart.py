@@ -47,9 +47,20 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
-    def test_is_empty():
-        assert is_empty({}) is True #empty 
-        assert is_empty({"pen": 1}) is False #one item
+    
+def test_is_empty():
+    # Arrange
+    empty_cart = {}
+    full_cart = {"pen": 1}
+
+    # Act
+    result1 = is_empty(empty_cart)
+    result2 = is_empty(full_cart)
+
+    # Assert
+    assert result1 is True
+    assert result2 is False
+
 
 
 
