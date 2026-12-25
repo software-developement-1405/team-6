@@ -48,8 +48,8 @@ if __name__ == "__main__":
             fn()
     print("OK")
     def test_is_empty():
-        assert is_empty({}) is True
-        assert is_empty({"pen": 1}) is False
+        assert is_empty({}) is True #empty 
+        assert is_empty({"pen": 1}) is False #one item
 
 
 
