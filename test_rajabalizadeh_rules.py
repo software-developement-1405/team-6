@@ -1,6 +1,10 @@
 from rajabalizadeh_rules import is_adult, shipping_cost, final_price, total_price
 def test_shipping_cost():
-    assert shipping_cost(30) == 4.99
+    assert shipping_cost(30) == 4.99  # normal case
+    assert shipping_cost(100) == 0  # normal case
+    assert shipping_cost(50) == 0  # boundary case
+    assert shipping_cost(49.99) == 4.99  # boundary case
+    assert shipping_cost(0) == 4.99  # special case
 
 def test_is_adult():
     assert is_adult(30) is True #normal case
@@ -13,4 +17,12 @@ def test_cart_membership():
     assert "pen" in cart
     assert "book" in cart
     assert "milk" not in cart
+
+
+def test_final_price():
+    assert final_price(100, 20) == 80.0  # normal case
+    assert final_price(50, 10) == 45.0  # normal case
+    assert final_price(100, 0) == 100.0  # boundary case
+    assert final_price(100, 100) == 0.0  # boundary case
+    assert final_price(0, 20) == 0.0  # special case
 
