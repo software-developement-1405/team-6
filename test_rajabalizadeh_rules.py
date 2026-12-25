@@ -37,3 +37,17 @@ def test_total_price_three_pencils():
     # Assert
     assert result == 6.0
 
+def test_checkout_flow():
+    total = total_price({"book": 5}, {"book": 15.0})
+    total = final_price(total, 20)
+
+    assert total == 60.0
+    assert shipping_cost(total) == 0
+
+def test_checkout_flow_with_shipping():
+    total = total_price({"book": 5}, {"book": 12.0})
+    total = final_price(total, 20)
+
+    assert total == 48.0
+    assert shipping_cost(total) == 4.99
+
